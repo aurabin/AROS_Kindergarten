@@ -109,8 +109,7 @@
 
     /* And clear them. */
 #if defined(__AROSEXEC_SMP__)
-    /* Clear only bits observed by this Wait(), not unrelated requested bits. */
-    __AROS_ATOMIC_AND_L(thisTask->tc_SigRecvd, ~rcvd);
+    __AROS_ATOMIC_AND_L(thisTask->tc_SigRecvd, ~signalSet);
 #else
     thisTask->tc_SigRecvd &= ~signalSet;
 #endif
